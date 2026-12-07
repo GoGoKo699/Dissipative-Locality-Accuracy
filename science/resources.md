@@ -96,6 +96,8 @@ whose local matrix has rank one and satisfies $`\|J\|_{\mathrm{op}}^2=\gamma`$. 
 
 Both $`h`$ and $`\gamma`$ may be fixed positive constants. The accuracy witness therefore does not require an operator norm growing with the system dimension. Global attraction holds for each finite constructed generator, but this norm statement provides no dimension-uniform convergence rate.
 
+For [the flat-marginal mixed witness](flat-marginal-accuracy.md#realization-by-finite-attractive-generators), the normalized jump instead accompanies a Hamiltonian $`H=MK`$ with distinct ordered gaps. The proof gives sufficient finite $`M`$ for attraction and for any desired discrepancy from the diagonal-rate limiting fidelity. The jump keeps unit operator norm in this estimate, so $`M`$ is a relative coherent-strength parameter. Rescaling the entire generator can reduce its absolute Hamiltonian norm while slowing the dynamics. Neither the pure witness's constant-norm guarantee at fixed jump strength nor a general bound on mixing time is implied for the mixed witness.
+
 ## Local and global coherent control for Gibbs targets
 
 The [Gibbs application](gibbs-corollary.md) uses $`H_0`$ for the target energy Hamiltonian and $`K`$ for the controlled coherent term. The stationary converse remains valid if $`K`$ is further restricted to local terms. Its pure-output attaining construction uses unrestricted $`K`$, so it provides no corresponding local-$`K`$ upper bound.

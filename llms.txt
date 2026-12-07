@@ -11,6 +11,9 @@ Canonical entrypoints:
 - science/converse.md: leading stationary eigenvector, spectral population
   balance, local minimum eigenvalue bound, binary overlap argument, and the
   exact distance to pure states with a rank-deficient allowed marginal.
+- science/flat-marginal-accuracy.md: extremal-eigenvalue ratio, two-direction
+  overlap bound, and an attractive mixed-state one-jump construction attaining
+  a second-order improvement for flat marginals.
 - science/construction.md: least-component truncation, one supported reset,
   projector-eigenbasis Jacobi Hamiltonian, uniqueness and global attraction.
 - science/examples.md: structured targets and the positive/zero-marginal boundary.
@@ -30,6 +33,7 @@ Canonical entrypoints:
   connecting background/preliminaries to the narrative and scientific contribution.
 - verification/README.md: actual reproducible checks and their scientific limits.
 - verification/verify.py: finite construction and structured-state checks.
+- verification/verify_flat_marginals.py: finite mixed generators and diagonal-rate checks.
 - verification/results.json: recorded numerical and exact-check output.
 
 Reader routes:
@@ -45,7 +49,9 @@ Preserve these distinctions:
 - mu includes zero eigenvalues of the full reduced-state matrix; it is not the
   smallest nonzero Schmidt weight.
 - epsilon is 1-<psi|rho|psi>, not trace distance or one minus root fidelity.
-- The mixed optimum is bounded between mu/2 and mu; the pure optimum equals mu.
+- The general mixed optimum is bounded between mu/2 and mu; the pure optimum
+  equals mu. Flat marginals with largest dimension d sharpen the mixed optimum
+  to 1/d minus a second-order term of order d^-2. The exact coefficient is open.
 - The all-stationary converse needs a nonscalar jump. Global attraction already
   excludes scalar-only or purely Hamiltonian dynamics on a nontrivial system.
 - A generator is admissible if it has at least one representation with every
@@ -62,7 +68,8 @@ Preserve these distinctions:
 - The Jacobi basis must diagonalize the projector J-dagger J.
 - The construction includes mu=0 and supports larger than their complements.
 - A bounded Hamiltonian norm does not imply efficient specification, simulation
-  or preparation. No general mixing-time law or optimal lower coefficient is proved.
+  or preparation. The mixed witness gives a sufficient strength relative to
+  a unit jump but no general mixing-time law.
 - Local microscopic bath couplings need not yield locally supported effective jumps.
 - Exact-state rank obstructions, spectral population balance, Hamiltonian-assisted
   attraction and random marginal concentration are inherited tools.

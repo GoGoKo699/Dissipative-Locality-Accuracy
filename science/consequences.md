@@ -82,19 +82,24 @@ The upper bound is an existence statement with the unrestricted Hamiltonian of t
 
 ### Uniform local marginals
 
-A pure $`n`$-qubit state is called *$`k`$-uniform* here when every $`k`$-qubit marginal is maximally mixed. Taking partial traces shows the same property for all smaller marginals. If the target is $`k`$-uniform and the allowed family has largest support size $`k`$, then
+A pure $`n`$-qubit state is *$`k`$-uniform* when every $`k`$-qubit marginal is maximally mixed. Taking partial traces gives the same property for every smaller marginal. If the largest allowed support has $`k`$ qubits, the [flat-marginal refinement](flat-marginal-accuracy.md) applies with $`d=2^k`$:
 
 ```math
-\boxed{
-\mu_{\mathcal N}(\psi)=2^{-k},
-\qquad
-2^{-k-1}\le\epsilon_{\mathrm{opt}}(\psi,\mathcal N)\le2^{-k}.
-}
+\epsilon_{\mathrm{pure,opt}}=2^{-k},\qquad
+\epsilon_{\mathrm{opt}}=2^{-k}-\Theta(4^{-k})
+\quad (k\to\infty).
 ```
 
-For each such target and family, accuracy $`\varepsilon`$ therefore requires $`k\ge\lceil\log_2(1/\varepsilon)-1\rceil`$. The condition $`k\ge\lceil\log_2(1/\varepsilon)\rceil`$ suffices under the stated coherent-control model, provided the corresponding support is allowed. These implications are conditional on the target's uniformity; they do not assert the existence of $`k`$-uniform states for arbitrary $`n,k`$.
+For $`k\ge2`$, a finite converse is
 
-For illustration, exact uniformity through support sizes one, two and three gives infidelity intervals $`[1/4,1/2]`$, $`[1/8,1/4]`$ and $`[1/16,1/8]`$, respectively. The theorem does not determine the exact mixed optimum within those intervals.
+```math
+\epsilon_{\mathrm{opt}}\ge
+\max\left\{2^{-k-1},\,2^{-k}-\frac{1}{2^k(2^k-2)}\right\}.
+```
+
+The scalar variational bound on the [proof page](flat-marginal-accuracy.md#two-local-directions-sharpen-the-converse) can be stronger at a particular finite support size. The general necessary condition $`k\ge\lceil\log_2(1/\varepsilon)-1\rceil`$ continues to hold, and the refined bounds give the leading threshold at large $`k`$. The exact pure construction suffices when $`k\ge\lceil\log_2(1/\varepsilon)\rceil`$ and the corresponding support is allowed. These implications are conditional on the target's uniformity.
+
+The refinement only requires flatness on the allowed supports. For instance, a product of $`k`$ Bell pairs crossing two blocks has flat marginals on every region contained in either block. Permitting independent jumps within either block fits the theorem even when some regions crossing the two blocks are rank deficient.
 
 ## Haar-random targets: a finite probability bound
 

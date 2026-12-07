@@ -33,6 +33,15 @@ Allowing a mixed steady state can improve infidelity over the best pure steady s
 
 Exact local-rank obstructions, spectral population balance and Hamiltonian-assisted attraction are [established ingredients](references/RELATED_WORK.md). The contribution is the quantitative target-dependent characterization of ordinary stationary fidelity, including the comparison between pure and mixed outputs. The general lower bound is not claimed to give the exact optimal coefficient for every target.
 
+For targets with maximally mixed marginals on every allowed support, let $`d`$ be the largest allowed local dimension. The [flat-marginal theorem](science/flat-marginal-accuracy.md) closes the leading constant of the mixed optimum:
+
+```math
+\epsilon_{\rm pure,opt}=\frac1d,\qquad
+\epsilon_{\rm opt}=\frac1d-\Theta(d^{-2}).
+```
+
+Tracking the smallest and largest eigenvalues of the same active marginal gives the converse. A single supported jump and an explicit global Hamiltonian produce mixed steady states exceeding the pure fidelity ceiling. For a largest support of $`k`$ qubits, that advantage is of order $`4^{-k}`$.
+
 ## Gibbs targets and coherent-control locality
 
 The sister project [Gibbs Cancellation Obstruction](https://github.com/GoGoKo699/Gibbs-Cancellation-Obstruction) applies this repository's inherited pure-target bound to a certified interacting five-qubit ground state. The [Gibbs corollary](science/gibbs-corollary.md) gives a stationary half-trace-distance floor above $`2.9781677008303\times10^{-5}`$ at $`\beta=4`$. The companion's explicit certificate also establishes exact attractive Gibbs preparation with global coherent control for $`0\le\beta\le0.01`$, and excludes genuine dissipative stationarity for every real $`\beta\ge2.4`$ even with that global control. The intermediate interval remains unresolved. Its separate local-Hamiltonian cancellation theorem retains its own support restrictions and temperature quantifiers.
@@ -47,6 +56,7 @@ Begin with the [model, conventions and exact theorem](science/model.md), then fo
 | Population balance, moving stationary eigenvectors and the pure-state distance | [Converse and geometry](science/converse.md) |
 | One reset, an explicit Hamiltonian, uniqueness and global attraction | [Construction](science/construction.md) |
 | Product, Bell, GHZ and graph-state boundaries | [Examples](science/examples.md) |
+| Mixed steady-state gain for flat marginals and a one-jump witness | [Flat-marginal accuracy](science/flat-marginal-accuracy.md) |
 | Uniform marginals, the Haar probability estimate and accuracy requirements | [Consequences](science/consequences.md) |
 | Gibbs approximation floor and local/global coherent-control comparison | [Gibbs corollary](science/gibbs-corollary.md) |
 | Hamiltonian control, effective jump locality and preparation resources | [Resource interpretation](science/resources.md) |
@@ -67,14 +77,15 @@ From the repository root:
 
 ```bash
 python3 -m pip install -r verification/requirements.txt
-python3 verification/verify.py
+python3 verification/verify.py --no-write
+python3 verification/verify_flat_marginals.py
 ```
 
-The suite checks finite construction instances and structured marginal examples. The written proofs establish the universal converse, exact pure optimum and global-attraction theorem; finite spectra do not establish an asymptotic mixing law.
+The original suite checks finite pure-output construction instances and structured marginal examples. The new verifier checks the diagonal population equations and finite mixed-output generators at local dimensions three through five. The written proofs establish the error bounds and global attraction.
 
 ## Scope and interpretation
 
-The converse remains valid when the Hamiltonian is restricted further. The attaining construction uses a target-dependent global Hamiltonian whose description can be exponentially large, and no efficient synthesis or useful general preparation-time bound is established. A small Hamiltonian operator norm does not remove those costs.
+The converse remains valid when the Hamiltonian is restricted further. The pure and mixed witnesses use target-dependent global Hamiltonians whose description can grow exponentially in the number of sites. The mixed witness includes a sufficient coherent strength at unit jump norm. Efficient synthesis and a general preparation-time law remain open.
 
 The support assumption concerns the actual effective jump operators. Microscopic local bath couplings, collective sums, auxiliary reset systems and jumps with decaying spatial tails can produce different admissible dynamics. The theorem concerns stabilization on the specified physical system under the [stated model](science/model.md).
 

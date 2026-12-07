@@ -149,6 +149,12 @@ F_\psi(\rho_*)
 
 Combining these inequalities yields the error floor $`\mu/2`$, as shown in the [mixed-state bound](../science/converse.md#the-mixed-state-error-bound). If $`\delta\ge\mu`$, the simpler inequality $`F_\psi(\rho_*)\le1-\delta`$ already suffices. This argument explains the role of the moving stationary eigenvector; replacing it by the target would omit a necessary step.
 
+### Why two local directions settle the flat-marginal scale
+
+The [flat-marginal refinement](../science/flat-marginal-accuracy.md#two-local-directions-sharpen-the-converse) keeps the active marginal's ratio instead of bounding its largest eigenvalue by one. In square-root probability coordinates, the smallest and largest entries must obey $`x_u\le s x_v`$ with $`s=\sqrt{\delta/(1-\delta)}`$. Measure those two directions in the prescribed target and project its probability square roots onto that half-space. For a flat target the projection loss is explicit. Combining it with the population cost $`\delta`$ shows that mixing can recover only order $`d^{-2}`$ of the leading $`1/d`$ error.
+
+The matching witness uses the same autonomous equation and stationary-state criteria from RH ``5.2 and 5.4. At large relative Hamiltonian strength the diagonal block evolves according to matrix-element transition rates. The project then proves the finite-generator attraction and fidelity estimate by controlling the offdiagonal blocks. Follow the [one-jump witness](../science/flat-marginal-accuracy.md#one-jump-gives-a-mixed-gain-at-the-second-order) to see why a few replenishing populations can realize a second-order gain.
+
 ## Worked example: one reset channel and a global Hamiltonian
 
 Consider two qubits, labelled first and second, with dissipation allowed only on the first. Choose

@@ -131,6 +131,8 @@ The individual assertions have different strengths:
 
 The [converse proof](converse.md) establishes the first two statements and the necessary part of the fourth. The [construction and attraction proof](construction.md) establish the remaining assertions. In particular, for $`\mu_{\mathcal N}(\psi)>0`$, allowing mixed outputs can improve the optimum over pure outputs by at most a factor of two.
 
+If every allowed marginal is maximally mixed, the [flat-marginal theorem](flat-marginal-accuracy.md) sharpens the mixed optimum to $`1/d-\Theta(d^{-2})`$, where $`d`$ is the largest allowed support dimension and $`d\to\infty`$. The pure optimum is exactly $`1/d`$. The refinement uses the ratio between extremal local eigenvalues in the same active marginal and includes a one-jump mixed-state witness. It also gives a variational lower bound in terms of both extremal eigenvalues of each target marginal.
+
 ## Meaning and scope of the optimum
 
 The theorem quantifies stationary accuracy under unrestricted coherent control. The converse therefore remains valid when the Hamiltonian is further restricted. The matching upper bound specifically uses the full freedom to choose a global, target-dependent Hamiltonian; it does not establish attainability with a local Hamiltonian.
