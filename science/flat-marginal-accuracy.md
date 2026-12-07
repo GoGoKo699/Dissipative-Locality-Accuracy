@@ -77,7 +77,7 @@ L&=|0\rangle\langle1|_A\otimes I_{A^c}.
 \end{aligned}
 ```
 
-Let $`X=|01\rangle`$, $`Y=|10\rangle`$ and $`Z=(|00\rangle-\sqrt b\,\phi)/\sqrt{1-b}`$. These form an orthonormal basis of the complement of $`\phi`$ in the four-dimensional subspace $`V=\operatorname{span}\{\phi,X,Y,Z\}`$. The four jump actions are
+Let $`X=|01\rangle`$, $`Y=|10\rangle`$ and $`Z=(|00\rangle-\sqrt b\,\phi)/\sqrt{1-b}`$. Together with $`\phi`$, they form an orthonormal basis of a four-dimensional subspace $`V`$. The four jump actions are
 
 ```math
 \begin{aligned}
@@ -156,7 +156,7 @@ For the disc about zero, let $`G_0`$ be the diagonal rate matrix restricted to t
 B=\int_0^\infty\|e^{tG_0}\|_{2\to2}\,dt .
 ```
 
-It is finite because the classical rate matrix has one closed irreducible class and all other labels are transient. The Laplace transform bounds $`\|(\lambda-G_0)^{-1}\|_{2\to2}\le B`$ for $`\operatorname{Re}\lambda\ge0`$. The Schur correction from eliminating the offdiagonal block for $`|\lambda|\le2`$ is at most $`4/(M-4)`$ and preserves tracelessness. A traceless eigenvector with nonnegative real part in this disc would then contradict $`4B/(M-4)\lt1`$. Every generator eigenvector with nonzero eigenvalue is traceless by trace preservation. A stationary density operator exists by time averaging on the compact state space. The absence of traceless zero modes and of other nondecaying eigenvalues proves uniqueness and global attraction.
+It is finite because the classical rate matrix has one closed irreducible class and all other labels are transient. The Laplace transform bounds $`\|(\lambda-G_0)^{-1}\|_{2\to2}\le B`$ when $`\lambda`$ has nonnegative real part. The Schur correction from eliminating the offdiagonal block for $`|\lambda|\le2`$ is at most $`4/(M-4)`$ and preserves tracelessness. A traceless eigenvector with an eigenvalue of nonnegative real part in this disc would then contradict $`4B/(M-4)\lt1`$. Every generator eigenvector with nonzero eigenvalue is traceless by trace preservation. A stationary density operator exists by time averaging on the compact state space. The absence of traceless zero modes and of other nondecaying eigenvalues proves uniqueness and global attraction.
 
 Finally the stationary equation on $`Q`$ implies $`\|Q\rho_M\|_2\le 2/(M-2)`$, since $`\|P\rho_M\|_2\le1`$. On $`P`$ one has $`G_0(P\rho_M-\sigma)=-PEQ\rho_M`$, which gives the explicit finite-control estimate
 
