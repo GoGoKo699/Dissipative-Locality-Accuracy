@@ -14,16 +14,19 @@ Write $`\mu=\mu_{\mathcal N}(\psi)`$. Choose an allowed support $`S`$ attaining 
 
 Let
 
+**Equation (1)**
+
 ```math
 \begin{aligned}
 &A=|u\rangle\langle u|_S\otimes I_{S^c},
 \qquad
 |\phi\rangle=\frac{(I-A)|\psi\rangle}{\sqrt{1-\mu}}.
 \end{aligned}
-\tag{1}
 ```
 
 Since $`\mu\le1/2`$, the normalization is well defined. Directly,
+
+**Equation (2)**
 
 ```math
 \begin{aligned}
@@ -33,7 +36,6 @@ Since $`\mu\le1/2`$, the normalization is well defined. Directly,
 \qquad
 1-|\langle\psi|\phi\rangle|^2=\mu.
 \end{aligned}
-\tag{2}
 ```
 
 If $`\mu=0`$, then $`A\psi=0`$ and $`\phi=\psi`$. Thus (1) also covers a target whose allowed marginal is already rank deficient. It does not require a full-rank Schmidt decomposition or a complement dimension at least as large as $`\dim\mathcal H_S`$.
@@ -42,11 +44,12 @@ Choose a unit eigenvector $`|b\rangle`$ of $`\psi_S`$, orthogonal to $`u`$, with
 
 Use the single local reset jump
 
+**Equation (3)**
+
 ```math
 \begin{aligned}
 &J=|b\rangle\langle u|_S\otimes I_{S^c}.
 \end{aligned}
-\tag{3}
 ```
 
 Its local matrix has rank one, and
@@ -65,13 +68,14 @@ v=J^\dagger\phi.
 
 The retained component along $`b`$ ensures
 
+**Equation (4)**
+
 ```math
 \begin{aligned}
 &Av=v,
 \qquad
 \|v\|^2=\frac{\nu}{1-\mu}>0.
 \end{aligned}
-\tag{4}
 ```
 
 The nonzero vector $`v`$ is the channel through which population can enter the desired state.
@@ -94,17 +98,20 @@ e_1=\frac{v}{\|v\|},\quad e_2,\ldots,e_{D-1}
 
 of $`Q\mathcal H`$ consisting entirely of eigenvectors of $`A`$:
 
+**Equation (5)**
+
 ```math
 \begin{aligned}
 &Ae_j=a_je_j,
 \qquad a_j\in\{0,1\}.
 \end{aligned}
-\tag{5}
 ```
 
 Such a completion exists because $`Av=v`$. The eigenbasis requirement in (5) is part of the construction; an arbitrary orthonormal completion is not what the proof below uses.
 
 For any fixed $`h>0`$, define
+
+**Equation (6)**
 
 ```math
 \begin{aligned}
@@ -113,7 +120,6 @@ For any fixed $`h>0`$, define
 +|e_{j+1}\rangle\langle e_j|\right),
 \qquad H\phi=0.
 \end{aligned}
-\tag{6}
 ```
 
 This is a path Hamiltonian on the orthogonal complement of $`\phi`$. Its norm is
@@ -124,11 +130,12 @@ This is a path Hamiltonian on the orthogonal complement of $`\phi`$. Its norm is
 
 For $`D=2`$, the sum is empty and $`H=0`$, consistent with this formula. The generator is
 
+**Equation (7)**
+
 ```math
 \begin{aligned}
 &\mathcal L(\rho)=-i[H,\rho]+\mathcal D[J](\rho).
 \end{aligned}
-\tag{7}
 ```
 
 Equations (2), (3), and (6) give $`J\phi=A\phi=H\phi=0`$, so $`P`$ is stationary. The remaining task is to show that every other state converges to it.
@@ -145,11 +152,12 @@ Let $`\rho`$ be any stationary density operator. Its population balance at $`\ph
 
 For a positive semidefinite operator, a vanishing quadratic form at a vector implies that the operator annihilates that vector. Therefore
 
+**Equation (8)**
+
 ```math
 \begin{aligned}
 &\rho e_1=0.
 \end{aligned}
-\tag{8}
 ```
 
 We propagate (8) along the path. Suppose $`\rho e_j=0`$ and, for $`j>1`$, $`\rho e_{j-1}=0`$. The diagonal stationary equation at $`e_j`$ reduces to
@@ -183,13 +191,14 @@ This proves uniqueness. The case $`D=2`$ is already complete after (8).
 
 For an arbitrary initial density operator, let $`\rho(t)=e^{t\mathcal L}(\rho_0)`$. Its desired-state population obeys
 
+**Equation (9)**
+
 ```math
 \begin{aligned}
 &p(t)=\mathrm{Tr}(P\rho(t)),
 \qquad
 \frac{dp}{dt}=\langle v|\rho(t)|v\rangle\ge0.
 \end{aligned}
-\tag{9}
 ```
 
 Since $`0\le p(t)\le1`$, it has a limit $`p_\infty`$. Consider the Cesàro averages

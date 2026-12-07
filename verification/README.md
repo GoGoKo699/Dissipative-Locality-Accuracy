@@ -69,9 +69,22 @@ Thus its reduced state is exactly $`I_4/4`$. It also verifies the five stabilize
 
 These are exact finite statements about this explicitly specified graph state. No Lindblad matrix for the 32-dimensional graph-state system is diagonalized.
 
+## Mixed-output witnesses
+
+Run the same environment and execute:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python verification/verify_flat_marginals.py
+```
+
+This verifier checks the [flat-marginal construction](../science/flat-marginal-accuracy.md) on bipartitions of dimensions $`3\times3`$, $`3\times4`$, $`4\times4`$ and $`5\times5`$. It explicitly forms the unit-norm supported jump, the active and transient basis directions, and the projected classical rate matrix. It compares the exact-rate formula for the leading population with the numerical stationary solution and tests the resulting fidelity against the pure ceiling and the flat-marginal converse.
+
+For each bipartition the verifier solves and diagonalizes the full Lindblad generator at three finite Hamiltonian multipliers. It checks residuals, positivity, a unique stationary mode and negative real parts for every other mode. At the largest multiplier the equal-factor fidelities are approximately $`0.678772`$, $`0.763501`$ and $`0.810215`$, exceeding the respective pure-output ceilings $`2/3`$, $`3/4`$ and $`4/5`$. The reported gaps characterize those finite instances. A separate calculation checks the guaranteed diagonal-limit gain from the closed-form balance out to $`d=4096`$ and observes $`d^2`$ times the gain approaching $`1/2`$. The proof supplies the dimension-asymptotic statements.
+
 ## Interpretation
 
-The checks validate the implementation and the stated finite examples. The [analytic proof](../science/model.md) establishes the universal lower bound and global attraction, and the [construction](../science/construction.md) explains the generator being implemented. A finite set of successful spectra does not prove the theorem, optimize the mixed stationary output, establish the best constants, or provide a dimension-uniform mixing-time bound. In particular, the construction reaches the pure-output optimum $`\mu`$; it is not a numerical search for $`\epsilon_{\mathrm{opt}}`$ over mixed outputs.
+The checks validate the implementation and the stated finite examples. The [analytic proof](../science/model.md) establishes the universal lower bound and global attraction, and the [construction](../science/construction.md) explains the generator being implemented. A finite set of successful spectra does not prove the theorem, optimize the mixed stationary output, establish the best constants, or provide a dimension-uniform mixing-time bound. The original construction reaches the pure-output optimum $`\mu`$. The flat-marginal verifier checks specific mixed witnesses. The exact optimum over every allowed mixed-output generator remains open at second order.
 
 ## The external rigorous Gibbs certificate
 

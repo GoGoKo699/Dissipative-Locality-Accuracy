@@ -54,13 +54,14 @@ Moreover, $`R|\phi\rangle=0`$ gives
 
 Thus stationarity implies the exact identity and its positive-operator estimate
 
+**Equation (1)**
+
 ```math
 \begin{aligned}
 &(1-\delta)\sum_a\|L_a\phi\|^2
 =\sum_a\langle\phi|L_aRL_a^\dagger|\phi\rangle
 \le\delta\sum_a\|L_a^\dagger\phi\|^2.
 \end{aligned}
-\tag{1}
 ```
 
 The inequality uses $`R\le\delta I`$. It places no bound on $`H`$ and does not require any individual dissipator to preserve $`\rho_*`$. The centered jumps are used only to express this identity; no assumption about a preferred Lindblad representation is introduced.
@@ -85,6 +86,8 @@ Because $`\dim\mathcal H_S\ge2`$ and $`\mathrm{Tr}\phi_S=1`$,
 
 Write $`L_a=L_{a,S_a}\otimes I_{S_a^c}`$. With $`\|\cdot\|_F`$ denoting the Frobenius norm of the local matrix,
 
+**Equation (2)**
+
 ```math
 \begin{aligned}
 \|L_a\phi\|^2
@@ -94,14 +97,14 @@ Write $`L_a=L_{a,S_a}\otimes I_{S_a^c}`$. With $`\|\cdot\|_F`$ denoting the Frob
 &=\mathrm{Tr}(\phi_{S_a}L_{a,S_a}L_{a,S_a}^\dagger)
 \le\beta_{S_a}\|L_{a,S_a}\|_F^2.
 \end{aligned}
-\tag{2}
 ```
 
 At least one centered local matrix is nonzero, since the chosen representation contains a nonscalar jump. Equations (1) and (2) imply that at least one support carrying a nonzero centered jump satisfies
 
+**Equation (3)**
+
 ```math
 \boxed{\alpha_S\le\delta.}
-\tag{3}
 ```
 
 To see this, suppose instead that every active support had $`\alpha_S>\delta`$. For each such support,
@@ -132,13 +135,14 @@ q=\langle\phi|M|\phi\rangle=\alpha_S\le\delta.
 
 Splitting the overlap into the two orthogonal measurement sectors and applying Cauchy–Schwarz yields
 
+**Equation (4)**
+
 ```math
 \begin{aligned}
 c:=|\langle\psi|\phi\rangle|
 &\le\sqrt{pq}+\sqrt{(1-p)(1-q)}\\
 &\le\sqrt{\mu\delta}+\sqrt{(1-\mu)(1-\delta)}.
 \end{aligned}
-\tag{4}
 ```
 
 For the second inequality, write $`p=\sin^2 x`$ and $`q=\sin^2 y`$, with angles in $`[0,\pi/2]`$. Under $`p\ge\mu>\delta\ge q`$, the nonnegative angle difference $`x-y`$ is smallest at $`p=\mu,q=\delta`$. The binary overlap is $`\cos(x-y)`$, so it is largest there. This step controls ordinary target fidelity even when the target is not an eigenvector of the stationary state.
@@ -160,11 +164,12 @@ R\le\delta\bigl(I-|\phi\rangle\langle\phi|\bigr),
 
 and hence
 
+**Equation (5)**
+
 ```math
 \begin{aligned}
 &F\le(1-\delta)c^2+\delta(1-c^2).
 \end{aligned}
-\tag{5}
 ```
 
 If $`\delta\ge\mu`$, then $`F\le1-\delta`$ already gives the stronger inequality $`\epsilon\ge\mu`$. It remains to consider $`\delta<\mu`$. Set

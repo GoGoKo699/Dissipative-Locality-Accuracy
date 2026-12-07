@@ -82,19 +82,24 @@ The upper bound is an existence statement with the unrestricted Hamiltonian of t
 
 ### Uniform local marginals
 
-A pure $`n`$-qubit state is called *$`k`$-uniform* here when every $`k`$-qubit marginal is maximally mixed. Taking partial traces shows the same property for all smaller marginals. If the target is $`k`$-uniform and the allowed family has largest support size $`k`$, then
+A pure $`n`$-qubit state is *$`k`$-uniform* when every $`k`$-qubit marginal is maximally mixed. Taking partial traces gives the same property for every smaller marginal. If the largest allowed support has $`k`$ qubits, the [flat-marginal refinement](flat-marginal-accuracy.md) applies with $`d=2^k`$:
 
 ```math
-\boxed{
-\mu_{\mathcal N}(\psi)=2^{-k},
-\qquad
-2^{-k-1}\le\epsilon_{\mathrm{opt}}(\psi,\mathcal N)\le2^{-k}.
-}
+\epsilon_{\mathrm{pure,opt}}=2^{-k},\qquad
+\epsilon_{\mathrm{opt}}=2^{-k}-\Theta(4^{-k})
+\quad (k\to\infty).
 ```
 
-For each such target and family, accuracy $`\varepsilon`$ therefore requires $`k\ge\lceil\log_2(1/\varepsilon)-1\rceil`$. The condition $`k\ge\lceil\log_2(1/\varepsilon)\rceil`$ suffices under the stated coherent-control model, provided the corresponding support is allowed. These implications are conditional on the target's uniformity; they do not assert the existence of $`k`$-uniform states for arbitrary $`n,k`$.
+For $`k\ge2`$, a finite converse is
 
-For illustration, exact uniformity through support sizes one, two and three gives infidelity intervals $`[1/4,1/2]`$, $`[1/8,1/4]`$ and $`[1/16,1/8]`$, respectively. The theorem does not determine the exact mixed optimum within those intervals.
+```math
+\epsilon_{\mathrm{opt}}\ge
+\max\left\{2^{-k-1},\,2^{-k}-\frac{1}{2^k(2^k-2)}\right\}.
+```
+
+The scalar variational bound on the [proof page](flat-marginal-accuracy.md#two-local-directions-sharpen-the-converse) can be stronger at a particular finite support size. The general necessary condition $`k\ge\lceil\log_2(1/\varepsilon)-1\rceil`$ continues to hold, and the refined bounds give the leading threshold at large $`k`$. The exact pure construction suffices when $`k\ge\lceil\log_2(1/\varepsilon)\rceil`$ and the corresponding support is allowed. These implications are conditional on the target's uniformity.
+
+The refinement only requires flatness on the allowed supports. For instance, a product of $`k`$ Bell pairs crossing two blocks has flat marginals on every region contained in either block. Permitting independent jumps within either block fits the theorem even when some regions crossing the two blocks are rank deficient.
 
 ## Haar-random targets: a finite probability bound
 
@@ -110,6 +115,8 @@ r=2^{n-k}.
 
 For any fixed $`k`$-subset $`T`$, the marginal $`\psi_T`$ is full rank almost surely because $`d\le r`$. [Hayden, Leung and Winter, Lemma III.4](../references/RELATED_WORK.md#hayden2006) gives, for $`0<\eta<1`$,
 
+**Equation (1)**
+
 ```math
 \begin{aligned}
 &\Pr\!\left[
@@ -119,12 +126,13 @@ For any fixed $`k`$-subset $`T`$, the marginal $`\psi_T`$ is full rank almost su
 \left(\frac{10d}{\eta}\right)^{2d}
 \exp\!\left(-\frac{r\eta^2}{14}\right).
 \end{aligned}
-\tag{1}
 ```
 
 In this page $`\exp`$ denotes the natural exponential and $`\ln`$ the natural logarithm. The cited paper uses base-two $`\exp`$ and writes its exponent as $`-r\eta^2/(14\ln2)`$; equation (1) is the same bound after conversion. Its lemma refers to the smallest nonzero eigenvalue. Full rank in the stated $`d\le r`$ regime makes it the smallest eigenvalue needed here.
 
 A union bound over all $`\binom nk`$ supports gives the failure probability
+
+**Equation (2)**
 
 ```math
 \begin{aligned}
@@ -137,10 +145,11 @@ A union bound over all $`\binom nk`$ supports gives the failure probability
 \exp\!\left(-\frac{2^{n-k}\eta^2}{14}\right)
 \right\}.
 \end{aligned}
-\tag{2}
 ```
 
 No independence of the marginals is required. With probability at least $`1-\Delta_{n,k}(\eta)`$, every $`k`$-subset satisfies $`\psi_T\succeq(1-\eta)I_T/2^k`$. For a smaller subset $`S\subset T`$, positivity of the partial trace then gives
+
+**Equation (3)**
 
 ```math
 \begin{aligned}
@@ -149,7 +158,6 @@ No independence of the marginals is required. With probability at least $`1-\Del
 \succeq
 \frac{1-\eta}{2^{|S|}}I_S.
 \end{aligned}
-\tag{3}
 ```
 
 On this single event, **every** allowed family whose largest support has size $`k`$ obeys
@@ -161,13 +169,14 @@ On this single event, **every** allowed family whose largest support has size $`
 
 and hence
 
+**Equation (4)**
+
 ```math
 \boxed{
 (1-\eta)2^{-k-1}
 \le\epsilon_{\mathrm{opt}}(\psi,\mathcal N)
 \le2^{-k}.
 }
-\tag{4}
 ```
 
 The concentration inequality is inherited. Equations (2)–(4) combine it with a union bound, marginalization and the stationary accuracy theorem. An entropy or average-purity estimate alone would not establish the lower spectral bound used here.
@@ -182,13 +191,14 @@ Fix $`0<\alpha<1/2`$ and let $`k=k_n`$ satisfy
 
 Choose $`\eta_n=2^{-\alpha n/2}`$. The logarithm of the untruncated expression in (2) is
 
+**Equation (5)**
+
 ```math
 \begin{aligned}
 &\ln\binom nk
 +2^{k+1}\ln\!\left(\frac{10\,2^k}{\eta_n}\right)
 -\frac{2^{n-k}\eta_n^2}{14}.
 \end{aligned}
-\tag{5}
 ```
 
 The first positive term is at most $`n\ln2`$. The second is $`O(n2^k)`$, while
