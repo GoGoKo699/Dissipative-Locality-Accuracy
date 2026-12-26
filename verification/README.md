@@ -17,6 +17,10 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 
 An alternative output location can be supplied with `--output PATH`. The saved results record the Python, NumPy, and SciPy versions, target and probe seeds, tolerances, every checked marginal spectrum, and each generator's residuals and spectral gap. Floating-point values may differ slightly across numerical-library builds; the checks use explicit tolerances rather than requiring identical decimal output.
 
+## Target jump rate
+
+Run `python3 verification/verify_target_rate.py` for the [stationary estimate](../science/target-jump-rate.md). Four single-qubit cases compare the full dissipator with its target block and reject omission of the coherence. A complex six-spin state tests disjoint projections on its five bonds. Removing the exterior restriction raises the norm on the three disjoint bonds from one to three. The chain-specific test lives with the [GHZ application](https://github.com/GoGoKo699/Local-GHZ-Stabilization/blob/main/verification/check_robust.py). These are finite diagnostics.
+
 ## What is checked
 
 The suite uses five structured examples and seven concrete generators. The largest physical Hilbert space used for a generator has dimension 16, so its Lindblad matrix is only 256 by 256.

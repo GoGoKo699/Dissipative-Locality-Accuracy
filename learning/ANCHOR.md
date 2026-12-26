@@ -153,7 +153,7 @@ Combining these inequalities yields the error floor $`\mu/2`$, as shown in the [
 
 The [flat-marginal refinement](../science/flat-marginal-accuracy.md#two-local-directions-sharpen-the-converse) keeps the active marginal's ratio instead of bounding its largest eigenvalue by one. In square-root probability coordinates, the smallest and largest entries must obey $`x_u\le s x_v`$ with $`s=\sqrt{\delta/(1-\delta)}`$. Measure those two directions in the prescribed target and project its probability square roots onto that half-space. For a flat target the projection loss is explicit. Combining it with the population cost $`\delta`$ shows that mixing can recover only order $`d^{-2}`$ of the leading $`1/d`$ error.
 
-The matching witness uses the same autonomous equation and stationary-state criteria from RH ``5.2 and 5.4. At large relative Hamiltonian strength the diagonal block evolves according to matrix-element transition rates. The project then proves the finite-generator attraction and fidelity estimate by controlling the offdiagonal blocks. Follow the [one-jump witness](../science/flat-marginal-accuracy.md#one-jump-gives-a-mixed-gain-at-the-second-order) to see why a few replenishing populations can realize a second-order gain.
+The matching witness uses the same autonomous equation and stationary-state criteria from RH §§5.2 and 5.4. At large relative Hamiltonian strength the diagonal block evolves according to matrix-element transition rates. The project then proves the finite-generator attraction and fidelity estimate by controlling the off-diagonal blocks. Follow the [one-jump witness](../science/flat-marginal-accuracy.md#one-jump-gives-a-mixed-gain-at-the-second-order) to see why a few replenishing populations can realize a second-order gain.
 
 ## Worked example: one reset channel and a global Hamiltonian
 
@@ -227,6 +227,12 @@ The [self-contained corollary](../science/gibbs-corollary.md) derives that step 
 At exact Gibbs stationarity, $`|g\rangle`$ is already a stationary density-matrix eigenvector. Its diagonal commutator vanishes for any $`K`$, so population balance gives stronger exact-target tests without an estimate of coherent strength. Conversely, a positive local dissipator with zero energy-population drift can have its off-diagonal drift cancelled by a generally global $`K`$ when the Gibbs spectrum is simple. This is the established [spectral stabilizability construction](../references/RELATED_WORK.md#linowski2023). The companion's positive reservoir and coercivity make that completion attractive at high temperature; its local-$`K`$ theorem excludes that resource choice.
 
 The example therefore connects one inherited fidelity law to a robust cold approximation floor and a separately certified high/cold exact-feasibility comparison. It does not infer an exact transition or efficient implementation. The [resource account](../science/resources.md#local-and-global-coherent-control-for-gibbs-targets) retains the distinction between stationary accuracy, physical coherent support and the cost of implementing $`K`$.
+
+## When the target has zero local eigenvalues
+
+In §5.2, Eq. (46) of the selected preprint, evaluate the generator between two copies of a Hamiltonian eigenvector. Set the jump expectations there to zero as a model assumption. The commutator drops out. The anticommutator can still sample a coherence of the stationary state. In the [one-qubit example](../science/target-jump-rate.md#two-checks-and-a-chain-application), the gain accounts for only half of the target loss.
+
+Use the Schmidt decomposition in §4.1 twice. Its positive local weights control how strongly a jump acts on the local support. Its exterior support identifies which inputs can contribute to the balance. Two disjoint regions cannot each be in a local kernel while each exterior remains compatible with the target. This is the step that avoids a factor counting the bonds. Follow the [projection proof](../science/target-jump-rate.md#why-disjoint-regions-share-one-budget), then use §5.4 to distinguish its stationary conclusion from a bound on relaxation.
 
 ## Textbook background and research dependencies
 
