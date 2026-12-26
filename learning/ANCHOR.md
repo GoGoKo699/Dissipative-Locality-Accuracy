@@ -228,6 +228,12 @@ At exact Gibbs stationarity, $`|g\rangle`$ is already a stationary density-matri
 
 The example therefore connects one inherited fidelity law to a robust cold approximation floor and a separately certified high/cold exact-feasibility comparison. It does not infer an exact transition or efficient implementation. The [resource account](../science/resources.md#local-and-global-coherent-control-for-gibbs-targets) retains the distinction between stationary accuracy, physical coherent support and the cost of implementing $`K`$.
 
+## When the target has zero local eigenvalues
+
+In §5.2, Eq. (46) of the selected preprint, evaluate the generator between two copies of a Hamiltonian eigenvector. Set the jump expectations there to zero as a model assumption. The commutator drops out. The anticommutator can still sample a coherence of the stationary state. In the [one-qubit example](../science/target-jump-rate.md#two-checks-and-a-chain-application), the gain accounts for only half of the target loss.
+
+Use the Schmidt decomposition in §4.1 twice. Its positive local weights control how strongly a jump acts on the local support. Its exterior support identifies which inputs can contribute to the balance. Two disjoint regions cannot each be in a local kernel while each exterior remains compatible with the target. This is the step that avoids a factor counting the bonds. Follow the [projection proof](../science/target-jump-rate.md#why-disjoint-regions-share-one-budget), then use §5.4 to distinguish its stationary conclusion from a bound on relaxation.
+
 ## Textbook background and research dependencies
 
 The selected source supplies channels, semigroups, generators and the distinction between stationarity and relaxation. The additional research citations below attribute the mathematical ingredients used to reach this project's result; they do not introduce further educational anchors.

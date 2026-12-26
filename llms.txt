@@ -11,6 +11,8 @@ Canonical entrypoints:
 - science/converse.md: leading stationary eigenvector, spectral population
   balance, local minimum eigenvalue bound, binary overlap argument, and the
   exact distance to pure states with a rank-deficient allowed marginal.
+- science/target-jump-rate.md: for a Hamiltonian eigenvector in the centered representation, bound total jump rate using positive marginal weights and exterior supports. The fixed-wall mixing application is proved at https://github.com/GoGoKo699/Local-GHZ-Stabilization/blob/main/science/robust-mixing.md
+- verification/verify_target_rate.py: coherent stationary example and exterior projections.
 - science/flat-marginal-accuracy.md: extremal-eigenvalue ratio, two-direction
   overlap bound, and an attractive mixed-state one-jump construction attaining
   a second-order improvement for flat marginals.

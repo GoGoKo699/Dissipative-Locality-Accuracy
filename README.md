@@ -42,6 +42,12 @@ For targets with maximally mixed marginals on every allowed support, let $`d`$ b
 
 Tracking the smallest and largest eigenvalues of the same active marginal gives the converse. A single supported jump and an explicit global Hamiltonian produce mixed steady states exceeding the pure fidelity ceiling. For a largest support of $`k`$ qubits, that advantage is of order $`4^{-k}`$.
 
+## How stationary accuracy limits speed
+
+Suppose the prescribed target is an eigenvector of the Hamiltonian in a representation whose jumps have zero target expectation. If the supports split into a bounded number of disjoint classes with bounded strength per support, then the [total jump rate on the target](science/target-jump-rate.md) is $`O(\eta)`$ for stationary infidelity $`\eta`$ much smaller than the least **positive** local weight. This conclusion remains useful when the ordinary error floor vanishes.
+
+[Local GHZ Stabilization](https://github.com/GoGoKo699/Local-GHZ-Stabilization) uses the bound to show that for its fixed positive wall at designed GHZ infidelity $`1/8`$, allowing stationary infidelity $`1/(8n^3)`$ to the wall still leaves optimal worst-input mixing time $`\Theta(n^3)`$ at trace distance $`1/4`$. This repository proves the stationary estimate. The companion proves the first-excitation comparison and the time bound.
+
 ## Gibbs targets and coherent-control locality
 
 The sister project [Gibbs Cancellation Obstruction](https://github.com/GoGoKo699/Gibbs-Cancellation-Obstruction) applies this repository's inherited pure-target bound to a certified interacting five-qubit ground state. The [Gibbs corollary](science/gibbs-corollary.md) gives a stationary half-trace-distance floor above $`2.9781677008303\times10^{-5}`$ at $`\beta=4`$. The companion's explicit certificate also establishes exact attractive Gibbs preparation with global coherent control for $`0\le\beta\le0.01`$, and excludes genuine dissipative stationarity for every real $`\beta\ge2.4`$ even with that global control. The intermediate interval remains unresolved. Its separate local-Hamiltonian cancellation theorem retains its own support restrictions and temperature quantifiers.
@@ -79,9 +85,10 @@ From the repository root:
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py --no-write
 python3 verification/verify_flat_marginals.py
+python3 verification/verify_target_rate.py
 ```
 
-The original suite checks finite pure-output construction instances and structured marginal examples. The new verifier checks the diagonal population equations and finite mixed-output generators at local dimensions three through five. The written proofs establish the error bounds and global attraction.
+The original suite checks finite pure-output construction instances and structured marginal examples. The target-rate check tests coherences and disjoint exterior supports. The flat-marginal verifier checks the diagonal population equations and finite mixed-output generators at local dimensions three through five. The written proofs establish the error bounds and global attraction.
 
 ## Scope and interpretation
 
